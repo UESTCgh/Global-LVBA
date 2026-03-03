@@ -1,4 +1,5 @@
 #include "lvba_system.h"
+#include <unordered_set>
 
 namespace lvba {
     
@@ -1414,7 +1415,8 @@ void LvbaSystem::optimizeCameraPoses()
     options.minimizer_progress_to_stdout = true;
 
     for (int k = 0; k < M; ++k) {
-        problem.AddParameterBlock(qs[k].data(), 4, new ceres::EigenQuaternionManifold());
+        // 将 Manifold 改为 Parameterization
+        problem.AddParameterBlock(qs[k].data(), 4, new ceres::EigenQuaternionParameterization());
         problem.AddParameterBlock(ts[k].data(), 3);
     }
     problem.SetParameterBlockConstant(qs[0].data());
@@ -2018,11 +2020,11 @@ void LvbaSystem::VisualizeOptComparison(
 }
 
 std::string LvbaSystem::getImagePath(double image_id) {
-  return dataset_path_ + "all_image/" + std::to_string(image_id) + ".png";
+  return dataset_path_ + "image/" + std::to_string(image_id) + ".png";
 }
 
 std::string LvbaSystem::getPcdPath(double pcd_id) {
-  return dataset_path_ + "all_pcd_body/" + std::to_string(pcd_id) + ".pcd";
+  return dataset_path_ + "pcd/" + std::to_string(pcd_id) + ".pcd";
 }
 
 void LvbaSystem::pubRGBCloud() {

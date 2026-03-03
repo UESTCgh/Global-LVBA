@@ -63,7 +63,7 @@ add_library(lvba_io src/dataset_io.cpp)
 
 target_link_libraries(lvba_system
   PUBLIC
-    Ceres::ceres
+    ${CERES_LIBRARIES}  
     Eigen3::Eigen
     ${OpenCV_LIBRARIES}
     ${PCL_LIBRARIES}

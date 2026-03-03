@@ -62,6 +62,7 @@ void DatasetIO::readParameters(ros::NodeHandle &nh)
     cx_ *= resize_scale_; cy_ *= resize_scale_;
 
     dataset_path_ = std::string(ROOT_DIR) + dataset_path_;
+    std::cerr << "[path]" << dataset_path_ << "\n";
     colmap_db_path_ = dataset_path_ + colmap_db_path_;
 }
 
@@ -76,7 +77,7 @@ bool DatasetIO::loadDataset()
 
 bool DatasetIO::handleImages() {
   namespace fs = std::filesystem;
-  const std::string images_path = dataset_path_ + "all_image";
+  const std::string images_path = dataset_path_ + "image";
 
   if (!fs::exists(images_path)) {
     std::cerr << "[handleImages] Path does not exist: " << images_path << "\n";
@@ -185,7 +186,7 @@ bool DatasetIO::loadPosesTUM(const std::string& file,
 
 bool DatasetIO::handleLidarPoses() 
 {
-  const std::string file = dataset_path_ + "all_pcd_body/lidar_poses.txt";
+  const std::string file = dataset_path_ + "pcd/lidar_poses.txt";
 
   if (!loadPosesTUM(file, 1, lidar_poses_)) {
     std::cerr << "[handleLidarPoses] handleLidarPoses failed: " << file << "\n";
@@ -196,7 +197,7 @@ bool DatasetIO::handleLidarPoses()
 
 bool DatasetIO::handleCamPoses() 
 {
-  const std::string file = dataset_path_ + "all_image/image_poses.txt";
+  const std::string file = dataset_path_ + "image/image_poses.txt";
   if (!loadPosesTUM(file, image_stride_, image_poses_)) {
     std::cerr << "[handleLidarPoses] handleCamPoses failed: " << file << "\n";
     return false;
@@ -212,7 +213,7 @@ bool DatasetIO::handleCamPoses()
 bool DatasetIO::handleBodyPoints() {
   namespace fs = std::filesystem;
 
-  const std::string pcd_dir = dataset_path_ + "all_pcd_body";
+  const std::string pcd_dir = dataset_path_ + "pcd";
 
   if (!fs::exists(pcd_dir) || !fs::is_directory(pcd_dir)) {
     std::cerr << "[handleBodyPoints] pcd dir missing: " << pcd_dir << "\n";
